@@ -1,8 +1,8 @@
 import pandas as pd
 import streamlit as st
 
-from utils.dados import carregar_dados
-from utils.tema import exibir_rodape
+from utilitarios.carregamento_dados import carregar_dados
+from utilitarios.identidade_visual import exibir_rodape
 
 DICIONARIO = pd.DataFrame(
     [
@@ -32,7 +32,7 @@ def renderizar_base() -> None:
 
     with st.container(border=True):
         st.subheader("Fontes de referência")
-        fontes = st.columns(3, gap="medium")
+        fontes = st.columns(2, gap="medium")
         with fontes[0]:
             st.markdown("**ANA · Agência Nacional de Águas e Saneamento Básico**")
             st.write(
@@ -45,21 +45,6 @@ def renderizar_base() -> None:
                 "Referência para dados meteorológicos e de precipitação "
                 "observados por estações."
             )
-        with fontes[2]:
-            st.markdown("**MapBiomas**")
-            st.write(
-                "Referência para cobertura e uso da terra, como contexto "
-                "territorial da análise hidrológica."
-            )
-
-    with st.container(border=True):
-        st.subheader("Metodologia da demonstração")
-        st.write(
-            "A base reproduz uma série mensal de 2000 a 2024 para as bacias dos rios "
-            "Meia Ponte, Corumbá, Vermelho e Paranã. Os valores sintéticos incorporam "
-            "variação sazonal de chuva e vazão, diferenças entre bacias e uma tendência "
-            "histórica moderada. O carregamento é centralizado em `utils/dados.py`."
-        )
 
     with st.container(border=True):
         st.subheader("Dicionário de variáveis")

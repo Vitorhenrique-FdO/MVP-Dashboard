@@ -1,6 +1,6 @@
 import streamlit as st
 
-from utils.tema import exibir_rodape
+from utilitarios.identidade_visual import exibir_rodape
 
 
 def renderizar_contato() -> None:

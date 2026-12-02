@@ -2,7 +2,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from utils.tema import aplicar_estilos
+from utilitarios.identidade_visual import aplicar_estilos
 
 BASE_DIR = Path(__file__).parent
 
@@ -40,7 +40,7 @@ def selecionar_pagina(pagina: str) -> None:
 with st.sidebar:
     with st.container(key="sidebar_logo"):
         st.image(
-            str(BASE_DIR / "imagens" / "DASHIDRO-logo.png"),
+            str(BASE_DIR / "imagens" / "logotipo_dashidro.png"),
             width=220,
             alt="Logo DASHIDRO",
         )
@@ -71,15 +71,15 @@ with st.sidebar:
     )
 
 if PAGINAS[st.session_state["pagina_global"]] == "painel":
-    from views.painel_hidrologico import renderizar_painel
+    from paginas.painel_hidrologico import renderizar_painel
 
     renderizar_painel()
 elif PAGINAS[st.session_state["pagina_global"]] == "dados":
-    from views.base_metodologia import renderizar_base
+    from paginas.base_de_dados_e_metodologia import renderizar_base
 
     renderizar_base()
 elif PAGINAS[st.session_state["pagina_global"]] == "contato":
-    from views.contato_equipe import renderizar_contato
+    from paginas.contato_equipe import renderizar_contato
 
     renderizar_contato()
 else:

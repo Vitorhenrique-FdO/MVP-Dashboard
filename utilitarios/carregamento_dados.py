@@ -7,8 +7,8 @@ import pandas as pd
 import streamlit as st
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_PROCESSED = BASE_DIR / "data" / "processed"
-DATA_RAW = BASE_DIR / "data" / "raw"
+DADOS_PROCESSADOS = BASE_DIR / "dados" / "processados"
+DADOS_ORIGINAIS = BASE_DIR / "dados" / "originais"
 
 MESES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"]
 
@@ -46,7 +46,7 @@ def _classificar_regiao_hidrografica(row: pd.Series) -> str:
 
 @st.cache_data(show_spinner=False)
 def carregar_resumo_indicadores() -> dict:
-    caminho = DATA_PROCESSED / "resumo_indicadores.json"
+    caminho = DADOS_PROCESSADOS / "resumo_indicadores.json"
     if caminho.exists():
         with open(caminho, "r", encoding="utf-8") as f:
             return json.load(f)
@@ -55,7 +55,7 @@ def carregar_resumo_indicadores() -> dict:
 
 @st.cache_data(show_spinner=False)
 def carregar_tocantins_sazonalidade() -> pd.DataFrame:
-    caminho = DATA_PROCESSED / "tocantins_sazonalidade.csv"
+    caminho = DADOS_PROCESSADOS / "tocantins_sazonalidade.csv"
     if caminho.exists():
         return pd.read_csv(caminho)
     return pd.DataFrame(columns=["ordem", "mes", "miracema_mm", "conceicao_mm"])
@@ -63,7 +63,7 @@ def carregar_tocantins_sazonalidade() -> pd.DataFrame:
 
 @st.cache_data(show_spinner=False)
 def carregar_panorama_brasil() -> pd.DataFrame:
-    caminho = DATA_PROCESSED / "panorama_pluviometrico_brasil.csv"
+    caminho = DADOS_PROCESSADOS / "panorama_pluviometrico_brasil.csv"
     if caminho.exists():
         return pd.read_csv(caminho)
     return pd.DataFrame()
@@ -72,9 +72,9 @@ def carregar_panorama_brasil() -> pd.DataFrame:
 @st.cache_data(show_spinner=False)
 def carregar_estacoes() -> pd.DataFrame:
     """Retorna o cadastro espacial das 807 estações pluviométricas reais do Cerrado."""
-    caminho = DATA_PROCESSED / "climatologia_pluviometrica_cerrado.csv"
+    caminho = DADOS_PROCESSADOS / "climatologia_pluviometrica_cerrado.csv"
     if not caminho.exists():
-        caminho = DATA_RAW / "estacoes_cerrado_807.csv"
+        caminho = DADOS_ORIGINAIS / "estacoes_cerrado_807.csv"
 
     df = pd.read_csv(caminho)
     df["Bacia"] = df.apply(_classificar_regiao_hidrografica, axis=1)

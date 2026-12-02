@@ -12,12 +12,16 @@ Ative o ambiente Python do projeto e inicie o Streamlit:
 
 ## Estrutura
 
-- `app.py`: identidade global e roteamento das páginas.
-- `views/`: painel hidrológico, base/metodologia e contato/equipe.
-- `utils/dados.py`: base sintética compartilhada e cache de dados.
-- `utils/tema.py`: paleta e identidade visual compartilhada.
+- `app.py`: configuração geral e navegação entre páginas.
+- `paginas/`: painel hidrológico, base de dados e metodologia, e contato/equipe.
+- `utilitarios/carregamento_dados.py`: carregamento, preparação e cache dos dados.
+- `utilitarios/identidade_visual.py`: paleta de cores e estilos compartilhados.
+- `dados/processados/`: conjuntos de dados preparados para a aplicação.
+- `dados/originais/`: arquivos de origem usados como alternativa de carregamento.
+- `imagens/logotipo_dashidro.png`: logotipo exibido na navegação.
 - `.streamlit/config.toml`: tema claro e cores do DASHIDRO.
 
 ## Dados
 
-Retirados do ANA.
+O painel utiliza dados climatológicos das estações pluviométricas do Cerrado,
+organizados em `dados/processados/` e `dados/originais/`.

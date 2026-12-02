@@ -4,8 +4,11 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from utils.dados import MESES, carregar_dados, carregar_estacoes
-from utils.tema import PALETA, exibir_rodape
+from utilitarios.carregamento_dados import MESES, carregar_dados, carregar_estacoes
+from utilitarios.identidade_visual import PALETA, exibir_rodape
+
+CENTRO_MAPA_BRASIL = {"lat": -14.2350, "lon": -51.9253}
+ZOOM_INICIAL_MAPA = 4.5
 
 VARIAVEIS = {
     "Vazão média (m³/s)": "Vazao_m3s",
@@ -220,7 +223,8 @@ def _exibir_mapa(dados: pd.DataFrame, estacoes: pd.DataFrame) -> None:
                     "Inativa": "#94A3B8",
                 },
                 size_max=16,
-                zoom=5.1,
+                center=CENTRO_MAPA_BRASIL,
+                zoom=ZOOM_INICIAL_MAPA,
                 map_style="carto-positron",
             )
         else:
@@ -255,7 +259,8 @@ def _exibir_mapa(dados: pd.DataFrame, estacoes: pd.DataFrame) -> None:
                 ],
                 labels={coluna_cor: rotulo_cor},
                 size_max=16,
-                zoom=5.1,
+                center=CENTRO_MAPA_BRASIL,
+                zoom=ZOOM_INICIAL_MAPA,
                 map_style="carto-positron",
             )
         figura.update_layout(
